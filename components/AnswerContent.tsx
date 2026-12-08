@@ -27,22 +27,27 @@ function isEmptyAnswer(kind: TopicKind, answer: Answer): boolean {
 // 것과 동일하게 맞춘다 — 여기서 새로 디자인하지 않는다.
 export function AnswerContent({ kind, answer }: { kind: TopicKind; answer: Answer }) {
   if (isEmptyAnswer(kind, answer)) {
-    return <p className="text-sm text-gray-400">아직 작성하지 않음</p>;
+    return <p className="text-sm text-gray-400">아직 쓰지 않았어요</p>;
   }
 
   if (kind === "excerpt" || kind === "difficult") {
     return (
       <div className="max-w-[68ch]">
-        <blockquote className="border-l-2 border-gray-300 pl-3 font-serif text-[17px] leading-[1.7] whitespace-pre-wrap">
+        <blockquote className="quote-mark font-serif text-[18px] leading-[1.8] whitespace-pre-wrap text-gray-900">
           {answer!.quote_text}
         </blockquote>
         {answer!.quote_reason && (
-          <p className="mt-2 whitespace-pre-wrap text-[16px] leading-[1.7] text-gray-700">
-            {answer!.quote_reason}
-          </p>
+          <div className="mt-3">
+            <p className="text-xs font-medium text-gray-500">
+              {kind === "difficult" ? "저는 이리 생각했는데…" : "고른 이유"}
+            </p>
+            <p className="whitespace-pre-wrap text-[16px] leading-[1.7] text-gray-700">
+              {answer!.quote_reason}
+            </p>
+          </div>
         )}
         {kind === "difficult" && answer!.replies && answer!.replies.length > 0 && (
-          <div className="mt-3 ml-4 flex flex-col gap-1 border-l border-gray-100 pl-4">
+          <div className="mt-4 flex flex-col gap-1 border-t border-dashed border-gray-200 pt-3">
             <p className="text-xs text-gray-400">같이 생각해 보니</p>
             {answer!.replies.map((reply) => (
               <div key={reply.id} className="text-sm">
@@ -59,7 +64,7 @@ export function AnswerContent({ kind, answer }: { kind: TopicKind; answer: Answe
   if (kind === "appendix") {
     return (
       <div className="max-w-[68ch]">
-        {answer!.title && <p className="font-semibold">{answer!.title}</p>}
+        {answer!.title && <p className="font-serif text-lg font-bold">{answer!.title}</p>}
         <p className="mt-1 whitespace-pre-wrap text-[16px] leading-[1.7]">{answer!.body}</p>
       </div>
     );

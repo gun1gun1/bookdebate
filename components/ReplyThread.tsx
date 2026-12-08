@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { DeleteButton } from "@/components/DeleteButton";
+import { MemberAvatar } from "@/components/MemberAvatar";
 import { useEditorLock } from "@/app/s/[id]/EditorLockContext";
 import { upsertReplyAction, deleteReplyAction } from "@/app/s/[id]/actions";
 
@@ -43,7 +44,7 @@ export function ReplyThread({
   const canCompose = canWrite && (!gate || gate.open);
 
   return (
-    <div className="mt-3 ml-4 flex flex-col gap-2 border-l border-gray-100 pl-4">
+    <div className="mt-4 flex flex-col gap-2.5 border-t border-dashed border-gray-200 pt-3">
       {replies.map((reply) => (
         <ReplyRow
           key={reply.id}
@@ -114,7 +115,7 @@ function ReplyRow({
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={2}
-          className="w-full max-w-[60ch] rounded border border-gray-300 p-1.5 text-sm"
+          className="w-full max-w-[60ch] rounded border border-gray-300 p-2 text-[15px]"
         />
         {error && <p className="text-xs text-red-600">{error}</p>}
         <div className="flex gap-2">
@@ -132,7 +133,7 @@ function ReplyRow({
                 onDone();
               })
             }
-            className="text-xs font-semibold text-gray-900 hover:underline"
+            className="rounded bg-forest-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-forest-800 disabled:opacity-50"
           >
             저장
           </button>
@@ -145,17 +146,22 @@ function ReplyRow({
   }
 
   return (
-    <div className="text-sm">
-      <span className="font-semibold">{reply.member?.name}: </span>
-      <span className="whitespace-pre-wrap">{reply.body}</span>
-      {isMine && canWrite && (
-        <span className="ml-2 inline-flex gap-2 text-xs">
-          <button type="button" onClick={onEdit} className="text-gray-500 hover:underline">
-            수정
-          </button>
-          <DeleteButton action={async () => deleteReplyAction(reply.id)} />
-        </span>
-      )}
+    <div className="flex items-start gap-2.5 text-[15px] leading-[1.65]">
+      <span className="mt-0.5">
+        <MemberAvatar memberId={reply.member_id} name={reply.member?.name ?? ""} size={24} />
+      </span>
+      <p className="min-w-0">
+        <span className="mr-1.5 font-semibold">{reply.member?.name}</span>
+        <span className="whitespace-pre-wrap">{reply.body}</span>
+        {isMine && canWrite && (
+          <span className="ml-2 inline-flex gap-2 text-xs">
+            <button type="button" onClick={onEdit} className="text-gray-500 hover:underline">
+              수정
+            </button>
+            <DeleteButton action={async () => deleteReplyAction(reply.id)} />
+          </span>
+        )}
+      </p>
     </div>
   );
 }
@@ -180,7 +186,7 @@ function ReplyComposer({
       <button
         type="button"
         onClick={() => onToggle(true)}
-        className="self-start text-xs text-gray-500 hover:underline"
+        className="self-start text-sm font-medium text-forest-700 hover:underline"
       >
         + {label}
       </button>
@@ -194,7 +200,7 @@ function ReplyComposer({
         onChange={(e) => setText(e.target.value)}
         rows={2}
         placeholder="내용을 입력해 주세요"
-        className="w-full max-w-[60ch] rounded border border-gray-300 p-1.5 text-sm"
+        className="w-full max-w-[60ch] rounded border border-gray-300 p-2 text-[15px]"
       />
       {error && <p className="text-xs text-red-600">{error}</p>}
       <div className="flex gap-2">
@@ -213,7 +219,7 @@ function ReplyComposer({
               onToggle(false);
             })
           }
-          className="text-xs font-semibold text-gray-900 hover:underline"
+          className="rounded bg-forest-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-forest-800 disabled:opacity-50"
         >
           등록
         </button>

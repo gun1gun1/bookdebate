@@ -43,11 +43,11 @@ export function ShareButton(props: {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }}
-      className="relative rounded border border-gray-300 px-3 py-1 text-sm hover:border-gray-500"
+      className="relative rounded-md border border-forest-700 bg-white px-3 py-1.5 text-sm text-forest-700 hover:bg-forest-50"
     >
       공유 문구 복사
       {copied && (
-        <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded bg-gray-900 px-2 py-1 text-xs text-white">
+        <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded bg-forest-700 px-2 py-1 text-xs text-white">
           복사됨
         </span>
       )}

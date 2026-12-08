@@ -113,7 +113,7 @@ export function NewTemplateForm() {
         <button type="button" onClick={addItem} className="text-sm text-gray-700 hover:underline">
           + 논제 추가
         </button>
-        <button type="submit" disabled={isPending} className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50">
+        <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
           템플릿 저장
         </button>
         {error && <span className="text-sm text-red-600">{error}</span>}

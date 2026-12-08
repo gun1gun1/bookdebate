@@ -59,7 +59,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
           type="button"
           disabled={isPending || text.trim().length === 0}
           onClick={handlePreview}
-          className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50"
+          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
         >
           미리보기
         </button>
@@ -148,7 +148,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
             type="button"
             disabled={isPending}
             onClick={handleConfirm}
-            className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50"
+            className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
           >
             확인 — 저장
           </button>

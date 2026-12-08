@@ -59,8 +59,11 @@ export function LoginForm({ requirePin }: { requirePin: boolean }) {
   }
 
   return (
-    <div className="w-full max-w-[420px] rounded-lg border border-gray-200 p-8 shadow-sm">
-      <h1 className="mb-6 text-lg font-semibold">독서토론</h1>
+    <div className="paper-card w-full max-w-[420px] p-8">
+      <h1 className="mb-6 flex items-center gap-2 font-serif text-2xl font-bold">
+        <span aria-hidden="true" className="inline-block h-[22px] w-[15px] bg-brand [clip-path:polygon(0_0,100%_0,100%_100%,50%_76%,0_100%)]" />
+        내담리
+      </h1>
 
       {step === "password" && (
         <form onSubmit={handlePasswordSubmit} className="flex flex-col gap-4">
@@ -88,7 +91,7 @@ export function LoginForm({ requirePin }: { requirePin: boolean }) {
           <button
             type="submit"
             disabled={isPending}
-            className="rounded bg-gray-900 px-4 py-2 text-white disabled:opacity-50"
+            className="rounded bg-forest-700 hover:bg-forest-800 px-4 py-2 text-white disabled:opacity-50"
           >
             다음
           </button>
@@ -105,7 +108,7 @@ export function LoginForm({ requirePin }: { requirePin: boolean }) {
                 type="button"
                 disabled={isPending}
                 onClick={() => handleSelectMember(member.id)}
-                className="rounded border border-gray-300 px-4 py-3 text-center hover:border-gray-900 disabled:opacity-50"
+                className="rounded-md border border-gray-300 bg-white px-4 py-3 text-center hover:border-forest-700 hover:bg-forest-50 disabled:opacity-50"
               >
                 {member.name}
               </button>
@@ -143,7 +146,7 @@ export function LoginForm({ requirePin }: { requirePin: boolean }) {
           <button
             type="submit"
             disabled={isPending}
-            className="rounded bg-gray-900 px-4 py-2 text-white disabled:opacity-50"
+            className="rounded bg-forest-700 hover:bg-forest-800 px-4 py-2 text-white disabled:opacity-50"
           >
             로그인
           </button>

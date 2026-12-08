@@ -77,17 +77,17 @@ export default async function HomePage() {
             <Link
               key={s.id}
               href={`/s/${s.id}`}
-              className="flex gap-4 rounded-lg border border-gray-200 p-5 hover:border-gray-400"
+              className="paper-card flex gap-5 p-5 transition-colors hover:!border-forest-600"
             >
-              <BookCover coverUrl={s.book?.cover_url ?? null} title={s.book?.title ?? ""} size={56} />
+              <BookCover coverUrl={s.book?.cover_url ?? null} title={s.book?.title ?? ""} size={72} />
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">
+                <p className="font-serif text-sm text-brass">
                   {d > 0 ? `모임까지 D-${d}` : d === 0 ? "오늘 모임" : "모임 지남"}
                 </p>
-                <h2 className="mt-1 text-lg font-semibold">『{s.book?.title}』</h2>
+                <h2 className="mt-0.5 font-serif text-xl font-bold leading-snug">『{s.book?.title}』</h2>
+                {s.book?.author && <p className="text-sm text-gray-500">{s.book.author}</p>}
                 <p className="mt-2 text-sm text-gray-600">
-                  작성: {completedMemberIds.size}/{totalMembers}명 완료 · 내 답변 {myDone}/{mandatoryTopics.length}{" "}
-                  작성
+                  {totalMembers}명 중 {completedMemberIds.size}명이 썼어요 · 내 답변 {myDone}/{mandatoryTopics.length}
                 </p>
               </div>
             </Link>
@@ -103,12 +103,13 @@ export default async function HomePage() {
         <div className="mt-10 flex flex-col gap-6">
           {Array.from(closedByYear.entries()).map(([year, list]) => (
             <div key={year}>
-              <h3 className="mb-2 text-sm font-semibold text-gray-500">{year}</h3>
+              <h3 className="mb-2 font-serif text-base font-bold text-gray-700">{year}년의 책들</h3>
               <ul className="flex flex-col gap-1">
                 {list.map((s) => (
                   <li key={s.id}>
-                    <Link href={`/s/${s.id}`} className="text-sm hover:underline">
-                      『{s.book?.title}』 — {s.meets_at}
+                    <Link href={`/s/${s.id}`} className="flex items-baseline gap-3 text-[15px] hover:text-forest-700 hover:underline">
+                      <span className="font-serif">『{s.book?.title}』</span>
+                      <span className="text-xs tabular-nums text-gray-500">{s.meets_at}</span>
                     </Link>
                   </li>
                 ))}

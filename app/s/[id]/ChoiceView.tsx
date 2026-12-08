@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { DeleteButton } from "@/components/DeleteButton";
+import { MemberLabel } from "@/components/MemberAvatar";
 import { useEditorLock } from "./EditorLockContext";
 import {
   upsertChoiceTopicAction,
@@ -11,7 +12,7 @@ import {
 } from "./actions";
 import type { Answer, Topic } from "./types";
 
-const BAR_COLORS = ["bg-gray-900", "bg-gray-500", "bg-gray-300", "bg-gray-200"];
+const BAR_COLORS = ["bg-forest-700", "bg-brass-soft", "bg-forest-200", "bg-gray-300"];
 const NEW = "new";
 
 // 선택 참여, 2단 구조(R1-e) + 다건 허용(2026-11) — topics.body의 지시문에 따라
@@ -61,7 +62,7 @@ export function ChoiceView({
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-5">
       {answers.length === 0 && !canWrite && (
         <p className="text-sm text-gray-400">아직 아무도 논제를 올리지 않았습니다</p>
       )}
@@ -93,7 +94,7 @@ export function ChoiceView({
           <button
             type="button"
             onClick={() => openPostEditor(NEW)}
-            className="self-start rounded border border-gray-900 px-3 py-1 text-sm"
+            className="self-start rounded border border-forest-700 bg-white px-3 py-1 text-sm text-forest-700 hover:bg-forest-50"
           >
             {answers.length > 0 ? "찬반 논제 하나 더 올리기" : "찬반 논제 올리기"}
           </button>
@@ -163,8 +164,8 @@ function ChoicePostCard({
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="border-l-2 border-gray-300 pl-4">
+    <div className="paper-card flex flex-col gap-4 p-5 sm:p-6">
+      <div>
         {isEditingPost ? (
           <ChoicePostEditor
             topicId={topic.id}
@@ -175,10 +176,9 @@ function ChoicePostCard({
           />
         ) : posted ? (
           <>
-            <p className="mb-1 text-xs font-semibold text-gray-500">
-              {answer.member?.name}
-              {isAuthor ? " (나)" : ""}
-            </p>
+            <div className="mb-3">
+              <MemberLabel memberId={answer.member_id} name={answer.member?.name ?? ""} isMe={isAuthor} />
+            </div>
             <p className="whitespace-pre-wrap text-[16px] leading-[1.7]">{answer.body}</p>
             <div className="mt-2 flex items-center gap-3">
               {isAuthor && canWrite && (
@@ -212,7 +212,7 @@ function ChoicePostCard({
               <button
                 type="button"
                 onClick={onEditPost}
-                className="mt-2 rounded border border-gray-900 px-3 py-1 text-sm"
+                className="mt-2 rounded border border-forest-700 bg-white px-3 py-1 text-sm text-forest-700 hover:bg-forest-50"
               >
                 논제 올리기
               </button>
@@ -231,8 +231,8 @@ function ChoicePostCard({
               onClick={() => pick(opt)}
               className={`rounded border px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
                 myChoice === opt
-                  ? "border-gray-900 bg-gray-900 text-white"
-                  : "border-gray-300 hover:border-gray-500"
+                  ? "border-forest-700 bg-forest-700 text-white"
+                  : "border-gray-300 bg-white hover:border-forest-600"
               }`}
             >
               나는 {opt}
@@ -299,12 +299,9 @@ function ChoicePostCard({
                 {reasonsFor(opt).map((reply) => {
                   const isMe = reply.member_id === currentMemberId;
                   return (
-                    <div key={reply.id} className="rounded border border-gray-200 p-3">
+                    <div key={reply.id} className="rounded-md bg-gray-50 p-3">
                       <div className="mb-1 flex items-center justify-between">
-                        <p className="text-xs font-semibold text-gray-500">
-                          {reply.member?.name}
-                          {isMe ? " (나)" : ""}
-                        </p>
+                        <MemberLabel memberId={reply.member_id} name={reply.member?.name ?? ""} isMe={isMe} />
                         {(isMe || isAdmin) && canWrite && (
                           <DeleteButton action={async () => deleteReplyAction(reply.id)} />
                         )}
@@ -364,7 +361,7 @@ function ChoicePostEditor({
               onDone();
             })
           }
-          className="rounded bg-gray-900 px-3 py-1 text-sm text-white disabled:opacity-50"
+          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           저장
         </button>
@@ -418,7 +415,7 @@ function ChoiceReasonEditor({
               onDone();
             })
           }
-          className="rounded bg-gray-900 px-3 py-1 text-sm text-white disabled:opacity-50"
+          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           저장
         </button>

@@ -66,7 +66,7 @@ export function NewTopicForm({
           className="min-w-[160px] rounded border border-gray-300 px-2 py-1"
         />
       )}
-      <button type="submit" className="rounded bg-gray-900 px-3 py-1 text-white">
+      <button type="submit" className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white">
         추가
       </button>
       <p className="w-full text-xs text-gray-400">{KIND_HINTS[kind]}</p>

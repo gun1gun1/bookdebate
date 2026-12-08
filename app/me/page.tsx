@@ -101,20 +101,20 @@ export default async function MePage() {
 
   return (
     <main className="mx-auto max-w-3xl p-6">
-      <h1 className="mb-6 text-lg font-semibold">내가 쓴 글</h1>
+      <h1 className="mb-6 font-serif text-2xl font-bold">내가 쓴 글</h1>
 
       <div className="flex flex-col gap-10">
         {sessions.map(([sessionId, entry]) => (
           <div key={sessionId}>
-            <Link href={`/s/${sessionId}`} className="text-sm text-gray-500 hover:underline">
-              『{entry.bookTitle}』 · {entry.meetsAt}
+            <Link href={`/s/${sessionId}`} className="font-serif text-lg font-bold hover:text-forest-700 hover:underline">
+              『{entry.bookTitle}』 <span className="font-sans text-sm font-normal text-gray-500">· {entry.meetsAt}</span>
             </Link>
-            <div className="mt-2 flex flex-col gap-4">
+            <div className="mt-3 flex flex-col gap-4">
               {entry.items
                 .sort((a, b) => a.topicOrder - b.topicOrder)
                 .map((item, i) => (
-                  <div key={i}>
-                    <p className="mb-1 text-xs text-gray-400">
+                  <div key={i} className="paper-card p-5">
+                    <p className="mb-2 text-xs font-medium text-brass">
                       {item.topicOrder}. {item.topicTitle}
                     </p>
                     {item.node}

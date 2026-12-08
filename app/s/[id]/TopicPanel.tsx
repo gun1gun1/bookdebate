@@ -5,6 +5,7 @@ import { AnswerContent } from "@/components/AnswerContent";
 import { StarRating } from "@/components/StarRating";
 import { RatingSummary } from "@/components/RatingSummary";
 import { DeleteButton } from "@/components/DeleteButton";
+import { MemberLabel } from "@/components/MemberAvatar";
 import { ReplyThread } from "@/components/ReplyThread";
 import { useEditorLock } from "./EditorLockContext";
 import { upsertAnswerAction, upsertExcerptAction, deleteAnswerAction, upsertRatingAction } from "./actions";
@@ -43,17 +44,23 @@ export function TopicPanel({
 
   return (
     <div id={`topic-${topic.id}`} className="scroll-mt-6">
-      <div className="mb-6 border-b border-gray-200 pb-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-[#F2CB66] px-2 py-0.5 text-xs font-semibold text-gray-900">
+      <div className="mb-6">
+        <p className="font-serif text-sm text-brass">
+          {ordinalLabel(topic.order_no)} 이야기
+          {!isMandatoryKind(topic.kind) && <span className="text-gray-500"> · 선택 참여</span>}
+        </p>
+        <h2 className="mt-1 font-serif text-[26px] font-bold leading-snug tracking-tight text-balance text-gray-900">
+          {topic.title}
+        </h2>
+        {topic.body && <p className="mt-1.5 max-w-[68ch] text-[15px] text-gray-600">{topic.body}</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="rounded border border-forest-700 px-2 py-0.5 text-xs font-medium text-forest-700">
             {KIND_LABEL[topic.kind]}
           </span>
           {!isMandatoryKind(topic.kind) && (
             <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-500">선택</span>
           )}
         </div>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900">{topic.title}</h2>
-        {topic.body && <p className="mt-1 max-w-[68ch] text-sm text-gray-600">{topic.body}</p>}
       </div>
 
       {showRating && (
@@ -109,9 +116,15 @@ export function TopicPanel({
   );
 }
 
+// 논제 머리의 "첫 번째 이야기" 표기. 열 개를 넘으면 숫자로 쓴다.
+const ORDINALS = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"];
+function ordinalLabel(orderNo: number): string {
+  return orderNo >= 1 && orderNo <= ORDINALS.length ? `${ORDINALS[orderNo - 1]} 번째` : `${orderNo}번째`;
+}
+
 function SavedBadge({ show }: { show: boolean }) {
   if (!show) return null;
-  return <span className="text-xs text-green-700">저장됨 · 방금</span>;
+  return <span className="text-xs text-forest-600">저장됨 · 방금</span>;
 }
 
 function FreeView({
@@ -171,9 +184,11 @@ function FreeView({
         return (
           <div
             key={m.id}
-            className={`rounded-lg border p-4 ${isMe ? "border-gray-900" : "border-gray-200"}`}
+            className={`paper-card p-5 ${isMe ? "!border-forest-600 ring-1 ring-forest-600" : ""}`}
           >
-            <p className="mb-2 text-xs font-semibold text-gray-500">{memberName}{isMe ? " (나)" : ""}</p>
+            <div className="mb-3">
+              <MemberLabel memberId={m.id} name={memberName} isMe={isMe} />
+            </div>
 
             {isMe && isEditing ? (
               <div className="flex flex-col gap-2">
@@ -189,7 +204,7 @@ function FreeView({
                     type="button"
                     disabled={isPending}
                     onClick={save}
-                    className="rounded bg-gray-900 px-3 py-1 text-sm text-white disabled:opacity-50"
+                    className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-sm text-white disabled:opacity-50"
                   >
                     저장
                   </button>
@@ -214,7 +229,7 @@ function FreeView({
               >
                 <AnswerContent kind="free" answer={myAnswer} />
                 {!myAnswer?.body && canWrite && (
-                  <span className="text-sm text-gray-500">클릭해서 답변 작성</span>
+                  <span className="text-sm text-forest-600">✎ 눌러서 내 답변 쓰기</span>
                 )}
               </button>
             ) : (
@@ -311,13 +326,15 @@ function ExcerptView({
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-5">
       {myAnswers.map((answer) => {
         const isEditingThis = isEditorOpen && editingTarget === answer.id;
 
         return (
-          <div key={answer.id} className="border-b border-gray-100 pb-6">
-            <p className="mb-1 text-xs font-semibold text-gray-500">{answer.member?.name} (나)</p>
+          <div key={answer.id} className="paper-card p-5 sm:p-6">
+            <div className="mb-3">
+              <MemberLabel memberId={answer.member_id} name={answer.member?.name ?? ""} isMe />
+            </div>
 
             {isEditingThis ? (
               <ExcerptEditor
@@ -369,7 +386,7 @@ function ExcerptView({
       })}
 
       {isEditorOpen && editingTarget === NEW_EXCERPT && (
-        <div className="border-b border-gray-100 pb-6">
+        <div className="paper-card p-5 sm:p-6">
           <ExcerptEditor
             topicId={topic.id}
             answerId={null}
@@ -385,18 +402,20 @@ function ExcerptView({
         <button
           type="button"
           onClick={openNew}
-          className="self-start rounded border border-gray-900 px-3 py-1 text-sm"
+          className="self-start rounded border border-forest-700 bg-white px-3 py-1 text-sm text-forest-700 hover:bg-forest-50"
         >
           {myAnswers.length === 0 ? "내 발췌 추가하기" : "발췌 추가하기"}
         </button>
       )}
 
-      {othersWithContent.map((answer, i) => (
+      {othersWithContent.map((answer) => (
         <div
           key={answer.id}
-          className={`border-b border-gray-100 pb-6 ${i === othersWithContent.length - 1 ? "border-none" : ""}`}
+          className="paper-card p-5 sm:p-6"
         >
-          <p className="mb-1 text-xs font-semibold text-gray-500">{answer.member?.name}</p>
+          <div className="mb-3">
+            <MemberLabel memberId={answer.member_id} name={answer.member?.name ?? ""} />
+          </div>
 
           <AnswerContent kind="excerpt" answer={answer} />
           {isAdmin && canWrite && (
@@ -484,7 +503,7 @@ function ExcerptEditor({
               onDone();
             })
           }
-          className="rounded bg-gray-900 px-3 py-1 text-sm text-white disabled:opacity-50"
+          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           저장
         </button>

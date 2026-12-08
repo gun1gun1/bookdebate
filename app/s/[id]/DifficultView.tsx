@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { AnswerContent } from "@/components/AnswerContent";
 import { DeleteButton } from "@/components/DeleteButton";
+import { MemberLabel } from "@/components/MemberAvatar";
 import { ReplyThread } from "@/components/ReplyThread";
 import { isPostMeetingOpen } from "@/lib/topics";
 import { useEditorLock } from "./EditorLockContext";
@@ -39,12 +40,12 @@ export function DifficultView({
   ];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-5">
       {!myAnswer && canWrite && !isEditingMine && (
         <button
           type="button"
           onClick={() => tryOpen(answerEditorKey)}
-          className="self-start rounded border border-gray-900 px-3 py-1 text-sm"
+          className="self-start rounded border border-forest-700 bg-white px-3 py-1 text-sm text-forest-700 hover:bg-forest-50"
         >
           내 구절 추가하기
         </button>
@@ -65,10 +66,10 @@ export function DifficultView({
         const isEditingThis = isMe && isEditingMine;
 
         return (
-          <div key={answer.id} className="border-b border-gray-100 pb-6 last:border-none">
-            <p className="mb-1 text-xs font-semibold text-gray-500">
-              {answer.member?.name}{isMe ? " (나)" : ""}
-            </p>
+          <div key={answer.id} className="paper-card p-5 sm:p-6">
+            <div className="mb-3">
+              <MemberLabel memberId={answer.member_id} name={answer.member?.name ?? ""} isMe={isMe} />
+            </div>
 
             {isEditingThis ? (
               <DifficultEditor
@@ -190,7 +191,7 @@ function DifficultEditor({
               onDone();
             })
           }
-          className="rounded bg-gray-900 px-3 py-1 text-sm text-white disabled:opacity-50"
+          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           저장
         </button>

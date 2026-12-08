@@ -37,7 +37,7 @@ export default async function AdminBooksPage() {
         <input name="author" placeholder="저자" className="rounded border border-gray-300 px-2 py-1" />
         <input name="cover_url" placeholder="표지 URL" className="rounded border border-gray-300 px-2 py-1" />
         <input name="memo" placeholder="메모" className="rounded border border-gray-300 px-2 py-1" />
-        <button type="submit" className="rounded bg-gray-900 px-3 py-1 text-white">
+        <button type="submit" className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white">
           추가
         </button>
       </form>

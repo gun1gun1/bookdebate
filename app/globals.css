@@ -1,16 +1,54 @@
 @import "tailwindcss";
 @import "pretendard/dist/web/variable/pretendardvariable.css";
+/* 제목·발췌문용 명조체. Pretendard와 같은 이유로 자체 호스팅 패키지를 쓴다
+   (빌드가 Google Fonts 네트워크에 기대지 않도록, docs/DECISIONS.md). */
+@import "@fontsource/gowun-batang/400.css";
+@import "@fontsource/gowun-batang/700.css";
 
-/* 다크 모드는 만들지 않는다(docs/DECISIONS.md) — 본문 배경은 항상 밝게 유지. */
+/* 다크 모드는 만들지 않는다(docs/DECISIONS.md) — 본문 배경은 항상 밝게 유지.
+   디자인: "서재" 시안(docs/DECISIONS.md "UI 분위기 개편: 서재") — 은은한 종이색
+   바탕 위에 흰 카드, 짙은 녹색(forest)을 주조색, 제목·발췌문은 명조체. */
 :root {
-  --background: #ffffff;
-  --foreground: #1e293b;
+  --background: #f6f5ef; /* 종이색 바탕 */
+  --foreground: #2a2b26;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  --font-serif: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+}
+
+@theme {
+  /* 회색 단계를 종이색에 어울리는 따뜻한 회색으로 바꾼다. 화면 전체의
+     text-gray, border-gray 계열이 이 값을 따라가므로 색을 한 곳에서 관리한다. */
+  --color-gray-50: #fafaf6;
+  --color-gray-100: #efeee7;
+  --color-gray-200: #e0ded3;
+  --color-gray-300: #cfccbf;
+  --color-gray-400: #a8a598;
+  --color-gray-500: #706f66;
+  --color-gray-600: #5a5951;
+  --color-gray-700: #45443e;
+  --color-gray-800: #33332e;
+  --color-gray-900: #2a2b26;
+  --color-gray-950: #1c1d19;
+
+  /* 주조색: 짙은 녹색. 주 버튼, 현재 위치, 머리줄에 쓴다. */
+  --color-forest-50: #eef3ef;
+  --color-forest-100: #d9e4dc;
+  --color-forest-200: #b5c9ba;
+  --color-forest-600: #4a6a55;
+  --color-forest-700: #3e5a48;
+  --color-forest-800: #31483a;
+
+  /* 보조색: 놋쇠빛. 인용부호, 작은 강조 문구에 쓴다. */
+  --color-brass: #9a7b3c;
+  --color-brass-soft: #b9a26a;
+
+  /* 브랜드 노랑(로고 책갈피). */
+  --color-brand: #f2cb66;
 }
 
 body {
@@ -19,4 +57,42 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
+}
+
+/* 종이 바탕 위에 올라가는 흰 카드(답변, 발췌, 사이드바 등). */
+@utility paper-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 0 var(--color-gray-200);
+}
+
+/* 발췌문 앞의 큰 인용부호. */
+@utility quote-mark {
+  position: relative;
+  padding-left: 1.75rem;
+  &::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: -0.55em;
+    font-family: var(--font-serif);
+    font-size: 2.75em;
+    line-height: 1;
+    color: var(--color-brass-soft);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest-600);
+  outline-offset: 2px;
+}
+
+/* 종이 바탕 위의 입력칸은 흰색으로 띄운다. */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    background-color: #ffffff;
+  }
 }

@@ -52,7 +52,7 @@ export function MemberRow({ member }: { member: Member }) {
             <button
               type="submit"
               disabled={isPending}
-              className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50"
+              className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
             >
               저장
             </button>

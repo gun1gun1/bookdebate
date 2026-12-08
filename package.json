@@ -10,6 +10,7 @@
     "hash-password": "tsx scripts/hash-password.ts"
   },
   "dependencies": {
+    "@fontsource/gowun-batang": "^5.3.1",
     "@supabase/supabase-js": "^2.112.3",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.9",

@@ -38,11 +38,14 @@ export function SessionShell({
   const myRating = ratings.find((r) => r.member_id === currentMemberId)?.stars ?? null;
 
   const mandatoryTopics = topics.filter((t) => isMandatoryKind(t.kind));
-  const completedCount = members.filter((m) =>
-    mandatoryTopics.every((t) =>
+  const memberProgress = members.map((m) => ({
+    id: m.id,
+    name: m.name,
+    done: mandatoryTopics.every((t) =>
       isAnswerComplete(t.kind, t.answers.find((a) => a.member_id === m.id) ?? null)
-    )
-  ).length;
+    ),
+  }));
+  const completedCount = memberProgress.filter((m) => m.done).length;
 
   return (
     <EditorLockProvider>
@@ -58,6 +61,7 @@ export function SessionShell({
             topics={topics}
             completedCount={completedCount}
             totalCount={members.length}
+            memberProgress={memberProgress}
           />
 
           <div className="flex min-w-0 flex-1 flex-col gap-14">

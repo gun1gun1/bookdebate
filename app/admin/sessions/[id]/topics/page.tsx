@@ -48,7 +48,7 @@ export default async function AdminSessionTopicsPage({
             아직 논제가 없습니다. 기본 5논제(요약·별점 / 발췌 / 힘든 구절 / 찬반 / 부록)를 넣고 필요한 부분만 고치세요.
             선정자 이름이 들어가므로 회차 목록에서 선정자를 먼저 정해 두면 좋습니다.
           </p>
-          <button type="submit" className="rounded bg-gray-900 px-3 py-1 text-white">
+          <button type="submit" className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white">
             기본 논제 넣기
           </button>
         </form>

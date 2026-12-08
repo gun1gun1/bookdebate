@@ -79,7 +79,7 @@ export function TopicRow({
               className="min-w-[160px] rounded border border-gray-300 px-2 py-1"
             />
           )}
-          <button type="submit" disabled={isPending} className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50">
+          <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
             저장
           </button>
           <button type="button" onClick={() => setEditing(false)} className="text-gray-500 hover:underline">

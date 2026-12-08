@@ -49,7 +49,7 @@ export default async function AdminMembersPage() {
           <option value="member">member</option>
           <option value="admin">admin</option>
         </select>
-        <button type="submit" className="rounded bg-gray-900 px-3 py-1 text-white">
+        <button type="submit" className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white">
           추가
         </button>
       </form>

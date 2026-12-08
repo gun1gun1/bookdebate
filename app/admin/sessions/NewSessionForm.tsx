@@ -132,7 +132,7 @@ export function NewSessionForm({
       )}
 
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={isPending} className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-50">
+        <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
           회차 만들기
         </button>
         {error && <span className="text-sm text-red-600">{error}</span>}

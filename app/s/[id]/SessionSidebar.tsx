@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BookCover } from "@/components/BookCover";
+import { MemberAvatar } from "@/components/MemberAvatar";
 import { ShareButton } from "@/components/ShareButton";
 import { isMandatoryKind } from "@/lib/topics";
 import type { Topic } from "./types";
@@ -19,6 +20,7 @@ export function SessionSidebar({
   topics,
   completedCount,
   totalCount,
+  memberProgress,
 }: {
   sessionId: string;
   bookTitle: string;
@@ -29,6 +31,7 @@ export function SessionSidebar({
   topics: Topic[];
   completedCount: number;
   totalCount: number;
+  memberProgress: { id: string; name: string; done: boolean }[];
 }) {
   const [activeTopicId, setActiveTopicId] = useState<string | null>(topics[0]?.id ?? null);
   const [tocOpen, setTocOpen] = useState(false);
@@ -63,17 +66,22 @@ export function SessionSidebar({
           <a
             href={`#topic-${t.id}`}
             onClick={() => setTocOpen(false)}
-            className={`flex items-center gap-1.5 rounded px-2 py-1.5 text-sm ${
-              activeTopicId === t.id ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100"
+            className={`flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm ${
+              activeTopicId === t.id ? "bg-forest-700 text-white" : "text-gray-700 hover:bg-forest-50"
             }`}
           >
-            <span className="min-w-0 flex-1 truncate">
-              {t.order_no}. {t.title}
+            <span
+              className={`w-4 shrink-0 text-right tabular-nums ${
+                activeTopicId === t.id ? "text-forest-100" : "text-gray-400"
+              }`}
+            >
+              {t.order_no}
             </span>
+            <span className="min-w-0 flex-1 truncate">{t.title}</span>
             {!isMandatoryKind(t.kind) && (
               <span
                 className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] ${
-                  activeTopicId === t.id ? "bg-gray-700 text-gray-200" : "bg-gray-100 text-gray-500"
+                  activeTopicId === t.id ? "bg-forest-800 text-forest-100" : "bg-gray-100 text-gray-500"
                 }`}
               >
                 선택
@@ -96,14 +104,29 @@ export function SessionSidebar({
     />
   );
 
+  const progress = (
+    <div>
+      <p className="mb-2 text-xs font-medium text-gray-500">
+        {totalCount}명 중 {completedCount}명이 썼어요
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {memberProgress.map((m) => (
+          <span key={m.id} title={`${m.name} · ${m.done ? "작성 완료" : "아직"}`}>
+            <MemberAvatar memberId={m.id} name={m.name} size={30} muted={!m.done} />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div className="xl:w-80 xl:shrink-0">
       {/* xl 이상: 세로 사이드바, sticky */}
-      <div className="hidden xl:sticky xl:top-6 xl:flex xl:max-h-[calc(100vh-3rem)] xl:flex-col xl:gap-6 xl:overflow-y-auto xl:rounded-lg xl:border xl:border-gray-200 xl:p-5">
+      <div className="hidden xl:sticky xl:top-6 xl:flex xl:max-h-[calc(100vh-3rem)] xl:flex-col xl:gap-6 xl:overflow-y-auto xl:paper-card xl:p-5">
         <div className="flex gap-3">
           <BookCover coverUrl={bookCoverUrl} title={bookTitle} size={80} />
           <div className="min-w-0">
-            <h1 className="text-base font-semibold leading-snug">『{bookTitle}』</h1>
+            <h1 className="font-serif text-lg font-bold leading-snug">『{bookTitle}』</h1>
             {bookAuthor && <p className="mt-0.5 text-sm text-gray-500">{bookAuthor}</p>}
             <p className="mt-2 text-xs text-gray-500">
               모임 {meetsAt}
@@ -112,24 +135,22 @@ export function SessionSidebar({
           </div>
         </div>
 
-        <p className="text-sm text-gray-600">
-          작성 {completedCount}/{totalCount}명 완료
-        </p>
+        {progress}
 
         {shareButton}
 
         <div>
-          <p className="mb-2 text-xs font-semibold text-gray-400">논제 {topics.length}개</p>
+          <p className="mb-2 text-xs font-medium text-gray-500">논제 {topics.length}개</p>
           {toc}
         </div>
       </div>
 
       {/* xl 미만: 가로 요약 바, 목차는 접이식 아코디언 */}
-      <div className="rounded-lg border border-gray-200 p-4 xl:hidden">
+      <div className="paper-card p-4 xl:hidden">
         <div className="flex items-center gap-3">
           <BookCover coverUrl={bookCoverUrl} title={bookTitle} size={48} />
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-base font-semibold leading-snug">『{bookTitle}』</h1>
+            <h1 className="truncate font-serif text-base font-bold leading-snug">『{bookTitle}』</h1>
             <p className="truncate text-xs text-gray-500">
               모임 {meetsAt}
               {deadlineAt ? ` · 마감 ${deadlineAt}` : ""} · 작성 {completedCount}/{totalCount}명
