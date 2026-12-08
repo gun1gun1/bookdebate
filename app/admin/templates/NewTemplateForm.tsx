@@ -40,28 +40,28 @@ export function NewTemplateForm() {
           setItems([emptyItem(1)]);
         });
       }}
-      className="flex flex-col gap-4"
+      className="paper-card flex flex-col gap-4 p-5"
     >
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="템플릿 이름"
         required
-        className="rounded border border-gray-300 px-2 py-1"
+        className="rounded-md border border-gray-300 px-2.5 py-1.5"
       />
 
       {items.map((item, index) => (
-        <div key={index} className="flex flex-wrap items-center gap-2 rounded border border-gray-200 p-2">
+        <div key={index} className="flex flex-wrap items-center gap-2 rounded-md bg-gray-50 p-2.5">
           <input
             type="number"
             value={item.orderNo}
             onChange={(e) => updateItem(index, { orderNo: Number(e.target.value) })}
-            className="w-16 rounded border border-gray-300 px-2 py-1"
+            className="w-16 rounded-md border border-gray-300 px-2.5 py-1.5"
           />
           <select
             value={item.kind}
             onChange={(e) => updateItem(index, { kind: e.target.value as TemplateItemInput["kind"] })}
-            className="rounded border border-gray-300 px-2 py-1"
+            className="rounded-md border border-gray-300 px-2.5 py-1.5"
           >
             <option value="free">free</option>
             <option value="excerpt">excerpt</option>
@@ -73,18 +73,18 @@ export function NewTemplateForm() {
             value={item.title}
             onChange={(e) => updateItem(index, { title: e.target.value })}
             placeholder="논제 제목"
-            className="min-w-[220px] flex-1 rounded border border-gray-300 px-2 py-1"
+            className="min-w-[220px] flex-1 rounded-md border border-gray-300 px-2.5 py-1.5"
           />
           <input
             value={item.body}
             onChange={(e) => updateItem(index, { body: e.target.value })}
             placeholder="안내문(선택)"
-            className="min-w-[180px] flex-1 rounded border border-gray-300 px-2 py-1"
+            className="min-w-[180px] flex-1 rounded-md border border-gray-300 px-2.5 py-1.5"
           />
           <select
             value={item.assignedRole}
             onChange={(e) => updateItem(index, { assignedRole: e.target.value as TemplateItemInput["assignedRole"] })}
-            className="rounded border border-gray-300 px-2 py-1"
+            className="rounded-md border border-gray-300 px-2.5 py-1.5"
           >
             <option value="">담당자 없음</option>
             <option value="selector">선정자</option>
@@ -113,7 +113,7 @@ export function NewTemplateForm() {
         <button type="button" onClick={addItem} className="text-sm text-gray-700 hover:underline">
           + 논제 추가
         </button>
-        <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
+        <button type="submit" disabled={isPending} className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50">
           템플릿 저장
         </button>
         {error && <span className="text-sm text-red-600">{error}</span>}

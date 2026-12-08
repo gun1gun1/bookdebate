@@ -16,18 +16,18 @@ export function NewTopicForm({
   const [kind, setKind] = useState<TopicKind>("free");
 
   return (
-    <form action={action} className="flex flex-wrap items-center gap-2">
+    <form action={action} className="paper-card flex flex-wrap items-center gap-2 p-4">
       <input
         type="number"
         name="order_no"
         defaultValue={nextOrder}
-        className="w-16 rounded border border-gray-300 px-2 py-1"
+        className="w-16 rounded-md border border-gray-300 px-2.5 py-1.5"
       />
       <select
         name="kind"
         value={kind}
         onChange={(e) => setKind(e.target.value as TopicKind)}
-        className="rounded border border-gray-300 px-2 py-1"
+        className="rounded-md border border-gray-300 px-2.5 py-1.5"
       >
         <option value="free">free</option>
         <option value="excerpt">excerpt</option>
@@ -39,14 +39,14 @@ export function NewTopicForm({
         name="title"
         placeholder="논제 제목"
         required
-        className="min-w-[220px] flex-1 rounded border border-gray-300 px-2 py-1"
+        className="min-w-[220px] flex-1 rounded-md border border-gray-300 px-2.5 py-1.5"
       />
       <input
         name="body"
         placeholder="안내문"
-        className="min-w-[180px] flex-1 rounded border border-gray-300 px-2 py-1"
+        className="min-w-[180px] flex-1 rounded-md border border-gray-300 px-2.5 py-1.5"
       />
-      <select name="assigned_member_id" defaultValue="" className="rounded border border-gray-300 px-2 py-1">
+      <select name="assigned_member_id" defaultValue="" className="rounded-md border border-gray-300 px-2.5 py-1.5">
         <option value="">담당자 없음</option>
         {memberOptions.map((m) => (
           <option key={m.id} value={m.id}>
@@ -63,10 +63,10 @@ export function NewTopicForm({
           name="choice_options"
           defaultValue="찬성,반대,모르겠다"
           placeholder="선택지(쉼표 구분)"
-          className="min-w-[160px] rounded border border-gray-300 px-2 py-1"
+          className="min-w-[160px] rounded-md border border-gray-300 px-2.5 py-1.5"
         />
       )}
-      <button type="submit" className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white">
+      <button type="submit" className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white">
         추가
       </button>
       <p className="w-full text-xs text-gray-400">{KIND_HINTS[kind]}</p>

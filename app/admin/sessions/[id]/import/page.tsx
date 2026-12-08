@@ -26,7 +26,7 @@ export default async function AdminSessionImportPage({
       <Link href="/admin/sessions" className="text-sm text-gray-500 hover:underline">
         ← 회차 목록
       </Link>
-      <h1 className="mb-4 mt-1 text-lg font-semibold">
+      <h1 className="mb-5 mt-1 font-serif text-2xl font-bold">
         붙여넣기 이관 — {session?.book?.title} ({session?.meets_at})
       </h1>
 

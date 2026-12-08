@@ -51,7 +51,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
         }}
         rows={14}
         placeholder="구글 문서에서 복사한 텍스트를 붙여넣으세요."
-        className="w-full rounded border border-gray-300 p-2 font-mono text-sm"
+        className="w-full rounded-md border border-gray-300 p-3 font-mono text-sm"
       />
 
       <div className="flex items-center gap-3">
@@ -59,13 +59,13 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
           type="button"
           disabled={isPending || text.trim().length === 0}
           onClick={handlePreview}
-          className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
+          className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50"
         >
           미리보기
         </button>
         {error && <span className="text-sm text-red-600">{error}</span>}
         {successCounts && (
-          <span className="text-sm text-green-700">
+          <span className="text-sm text-forest-600">
             저장 완료 — 논제 {successCounts.topics}개, 답변 {successCounts.answers}개, 사유더하기{" "}
             {successCounts.replies}개
           </span>
@@ -73,7 +73,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
       </div>
 
       {preview && (
-        <div className="rounded border border-gray-200 p-3">
+        <div className="paper-card p-4">
           <p className="mb-3 text-sm">
             논제 {preview.counts.topics}개, 답변 {preview.counts.answers}개, 사유더하기{" "}
             {preview.counts.replies}개를 만듭니다.
@@ -130,7 +130,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
                             : { type: "existing", memberId: value },
                       }));
                     }}
-                    className="rounded border border-gray-300 px-2 py-1"
+                    className="rounded-md border border-gray-300 px-2.5 py-1.5"
                   >
                     <option value="new">새 멤버로 추가</option>
                     {members.map((m) => (
@@ -148,7 +148,7 @@ export function ImportForm({ sessionId, members }: { sessionId: string; members:
             type="button"
             disabled={isPending}
             onClick={handleConfirm}
-            className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
+            className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50"
           >
             확인 — 저장
           </button>

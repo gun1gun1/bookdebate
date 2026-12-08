@@ -14,7 +14,7 @@ export default async function AdminTemplatesPage() {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="mb-4 text-lg font-semibold">회차 템플릿</h1>
+      <h1 className="mb-5 font-serif text-2xl font-bold">회차 템플릿</h1>
 
       <ul className="mb-8 flex flex-col gap-4">
         {(templates ?? []).map((template) => (
@@ -27,7 +27,7 @@ export default async function AdminTemplatesPage() {
         ))}
       </ul>
 
-      <h2 className="mb-2 text-sm font-semibold">새 템플릿</h2>
+      <h2 className="mb-3 mt-10 font-serif text-lg font-bold">새 템플릿</h2>
       <NewTemplateForm />
     </div>
   );

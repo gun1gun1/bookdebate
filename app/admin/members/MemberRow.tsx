@@ -18,8 +18,8 @@ export function MemberRow({ member }: { member: Member }) {
 
   if (editing) {
     return (
-      <tr className="border-b border-gray-200">
-        <td colSpan={5} className="py-2">
+      <tr className="border-b border-gray-100 last:border-0">
+        <td colSpan={5} className="px-4 py-2.5">
           <form
             action={(formData) => {
               startTransition(async () => {
@@ -33,18 +33,18 @@ export function MemberRow({ member }: { member: Member }) {
               name="name"
               defaultValue={member.name}
               required
-              className="rounded border border-gray-300 px-2 py-1"
+              className="rounded-md border border-gray-300 px-2.5 py-1.5"
             />
             <input
               name="aliases"
               defaultValue={member.aliases.join(", ")}
               placeholder="별칭(쉼표 구분)"
-              className="rounded border border-gray-300 px-2 py-1"
+              className="rounded-md border border-gray-300 px-2.5 py-1.5"
             />
             <select
               name="role"
               defaultValue={member.role}
-              className="rounded border border-gray-300 px-2 py-1"
+              className="rounded-md border border-gray-300 px-2.5 py-1.5"
             >
               <option value="member">member</option>
               <option value="admin">admin</option>
@@ -52,7 +52,7 @@ export function MemberRow({ member }: { member: Member }) {
             <button
               type="submit"
               disabled={isPending}
-              className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50"
+              className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50"
             >
               저장
             </button>
@@ -70,12 +70,12 @@ export function MemberRow({ member }: { member: Member }) {
   }
 
   return (
-    <tr className="border-b border-gray-200">
-      <td className="py-2 pr-4">{member.name}</td>
-      <td className="py-2 pr-4 text-gray-600">{member.aliases.join(", ")}</td>
-      <td className="py-2 pr-4">{member.role}</td>
-      <td className="py-2 pr-4">{member.is_active ? "활성" : "비활성"}</td>
-      <td className="py-2 flex gap-3">
+    <tr className="border-b border-gray-100 last:border-0">
+      <td className="px-4 py-2.5">{member.name}</td>
+      <td className="px-4 py-2.5 text-gray-600">{member.aliases.join(", ")}</td>
+      <td className="px-4 py-2.5">{member.role}</td>
+      <td className="px-4 py-2.5">{member.is_active ? "활성" : "비활성"}</td>
+      <td className="flex gap-3 px-4 py-2.5">
         <button
           type="button"
           onClick={() => setEditing(true)}

@@ -28,8 +28,8 @@ export function SessionRow({ session, members }: { session: Session; members: Op
 
   if (editing) {
     return (
-      <tr className="border-b border-gray-200">
-        <td colSpan={5} className="py-2">
+      <tr className="border-b border-gray-100 last:border-0">
+        <td colSpan={5} className="px-4 py-2.5">
           <form
             action={(formData) => {
               startTransition(async () => {
@@ -49,9 +49,9 @@ export function SessionRow({ session, members }: { session: Session; members: Op
             }}
             className="flex flex-wrap items-center gap-2"
           >
-            <input type="date" name="meets_at" defaultValue={session.meets_at} required className="rounded border border-gray-300 px-2 py-1" />
-            <input type="date" name="deadline_at" defaultValue={session.deadline_at ?? ""} className="rounded border border-gray-300 px-2 py-1" />
-            <select name="selector_member_id" defaultValue={session.selector_member_id ?? ""} className="rounded border border-gray-300 px-2 py-1">
+            <input type="date" name="meets_at" defaultValue={session.meets_at} required className="rounded-md border border-gray-300 px-2.5 py-1.5" />
+            <input type="date" name="deadline_at" defaultValue={session.deadline_at ?? ""} className="rounded-md border border-gray-300 px-2.5 py-1.5" />
+            <select name="selector_member_id" defaultValue={session.selector_member_id ?? ""} className="rounded-md border border-gray-300 px-2.5 py-1.5">
               <option value="">선정자 없음</option>
               {members.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -59,7 +59,7 @@ export function SessionRow({ session, members }: { session: Session; members: Op
                 </option>
               ))}
             </select>
-            <select name="host_member_id" defaultValue={session.host_member_id ?? ""} className="rounded border border-gray-300 px-2 py-1">
+            <select name="host_member_id" defaultValue={session.host_member_id ?? ""} className="rounded-md border border-gray-300 px-2.5 py-1.5">
               <option value="">진행자 없음</option>
               {members.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -67,12 +67,12 @@ export function SessionRow({ session, members }: { session: Session; members: Op
                 </option>
               ))}
             </select>
-            <select name="status" defaultValue={session.status} className="rounded border border-gray-300 px-2 py-1">
+            <select name="status" defaultValue={session.status} className="rounded-md border border-gray-300 px-2.5 py-1.5">
               <option value="draft">draft</option>
               <option value="open">open</option>
               <option value="closed">closed</option>
             </select>
-            <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
+            <button type="submit" disabled={isPending} className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50">
               저장
             </button>
             <button type="button" onClick={() => setEditing(false)} className="text-gray-500 hover:underline">
@@ -85,11 +85,11 @@ export function SessionRow({ session, members }: { session: Session; members: Op
   }
 
   return (
-    <tr className="border-b border-gray-200">
-      <td className="py-2 pr-4">{session.bookTitle}</td>
-      <td className="py-2 pr-4">{session.meets_at}</td>
-      <td className="py-2 pr-4">{session.status}</td>
-      <td className="py-2 pr-4">
+    <tr className="border-b border-gray-100 last:border-0">
+      <td className="px-4 py-2.5">{session.bookTitle}</td>
+      <td className="px-4 py-2.5">{session.meets_at}</td>
+      <td className="px-4 py-2.5">{session.status}</td>
+      <td className="px-4 py-2.5">
         <Link href={`/admin/sessions/${session.id}/topics`} className="text-gray-700 hover:underline">
           논제 관리
         </Link>
@@ -98,7 +98,7 @@ export function SessionRow({ session, members }: { session: Session; members: Op
           이관
         </Link>
       </td>
-      <td className="py-2 flex gap-3">
+      <td className="flex gap-3 px-4 py-2.5">
         <button type="button" onClick={() => setEditing(true)} className="text-gray-700 hover:underline">
           수정
         </button>

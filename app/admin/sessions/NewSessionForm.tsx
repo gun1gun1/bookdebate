@@ -56,10 +56,10 @@ export function NewSessionForm({
           }
         });
       }}
-      className="flex flex-col gap-3"
+      className="paper-card flex flex-col gap-3 p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <select value={bookId} onChange={(e) => setBookId(e.target.value)} required className="rounded border border-gray-300 px-2 py-1">
+        <select value={bookId} onChange={(e) => setBookId(e.target.value)} required className="rounded-md border border-gray-300 px-2.5 py-1.5">
           <option value="">책 선택</option>
           {books.map((b) => (
             <option key={b.id} value={b.id}>
@@ -67,9 +67,9 @@ export function NewSessionForm({
             </option>
           ))}
         </select>
-        <input type="date" value={meetsAt} onChange={(e) => setMeetsAt(e.target.value)} required className="rounded border border-gray-300 px-2 py-1" />
-        <input type="date" value={deadlineAt} onChange={(e) => setDeadlineAt(e.target.value)} placeholder="마감일" className="rounded border border-gray-300 px-2 py-1" />
-        <select value={selectorMemberId} onChange={(e) => setSelectorMemberId(e.target.value)} className="rounded border border-gray-300 px-2 py-1">
+        <input type="date" value={meetsAt} onChange={(e) => setMeetsAt(e.target.value)} required className="rounded-md border border-gray-300 px-2.5 py-1.5" />
+        <input type="date" value={deadlineAt} onChange={(e) => setDeadlineAt(e.target.value)} placeholder="마감일" className="rounded-md border border-gray-300 px-2.5 py-1.5" />
+        <select value={selectorMemberId} onChange={(e) => setSelectorMemberId(e.target.value)} className="rounded-md border border-gray-300 px-2.5 py-1.5">
           <option value="">선정자 없음</option>
           {members.map((m) => (
             <option key={m.id} value={m.id}>
@@ -77,7 +77,7 @@ export function NewSessionForm({
             </option>
           ))}
         </select>
-        <select value={hostMemberId} onChange={(e) => setHostMemberId(e.target.value)} className="rounded border border-gray-300 px-2 py-1">
+        <select value={hostMemberId} onChange={(e) => setHostMemberId(e.target.value)} className="rounded-md border border-gray-300 px-2.5 py-1.5">
           <option value="">진행자 없음</option>
           {members.map((m) => (
             <option key={m.id} value={m.id}>
@@ -102,7 +102,7 @@ export function NewSessionForm({
           템플릿에서 시작
         </label>
         {sourceType === "template" && (
-          <select value={templateId} onChange={(e) => setTemplateId(e.target.value)} className="rounded border border-gray-300 px-2 py-1">
+          <select value={templateId} onChange={(e) => setTemplateId(e.target.value)} className="rounded-md border border-gray-300 px-2.5 py-1.5">
             {templates.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.label}
@@ -115,7 +115,7 @@ export function NewSessionForm({
           이전 회차 복제
         </label>
         {sourceType === "clone" && (
-          <select value={cloneSessionId} onChange={(e) => setCloneSessionId(e.target.value)} className="rounded border border-gray-300 px-2 py-1">
+          <select value={cloneSessionId} onChange={(e) => setCloneSessionId(e.target.value)} className="rounded-md border border-gray-300 px-2.5 py-1.5">
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
@@ -132,7 +132,7 @@ export function NewSessionForm({
       )}
 
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={isPending} className="rounded bg-forest-700 hover:bg-forest-800 px-3 py-1 text-white disabled:opacity-50">
+        <button type="submit" disabled={isPending} className="rounded-md bg-forest-700 hover:bg-forest-800 px-3.5 py-1.5 text-white disabled:opacity-50">
           회차 만들기
         </button>
         {error && <span className="text-sm text-red-600">{error}</span>}
